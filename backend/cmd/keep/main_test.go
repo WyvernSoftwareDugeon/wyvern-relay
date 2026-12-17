@@ -8,11 +8,15 @@ import (
 	"testing"
 
 	"github.com/WyvernSoftwareDugeon/wyvern-relay/backend/internal/auth"
+	"github.com/WyvernSoftwareDugeon/wyvern-relay/backend/internal/dragonsbreath"
+	"github.com/WyvernSoftwareDugeon/wyvern-relay/backend/internal/firelink"
 	"github.com/WyvernSoftwareDugeon/wyvern-relay/backend/internal/frequencies"
 )
 
 func testMux() *http.ServeMux {
-	return newMux(auth.NewStore(), frequencies.NewStore(frequencies.Defaults()))
+	freqs := frequencies.NewStore(frequencies.Defaults())
+	hub := firelink.NewHub(freqs, dragonsbreath.NewFloor(dragonsbreath.DefaultMaxTalk))
+	return newMux(auth.NewStore(), freqs, hub)
 }
 
 // do sends a request and returns the recorder.
@@ -92,6 +96,7 @@ func TestProtectedRoutesNeedToken(t *testing.T) {
 		{http.MethodGet, "/v1/frequencies"},
 		{http.MethodPost, "/v1/frequencies/alpha/join"},
 		{http.MethodPost, "/v1/frequencies/alpha/leave"},
+		{http.MethodGet, "/v1/live"},
 	} {
 		if rec := do(t, h, r.method, r.path, "", ""); rec.Code != http.StatusUnauthorized {
 			t.Errorf("%s %s: status = %d, want 401", r.method, r.path, rec.Code)

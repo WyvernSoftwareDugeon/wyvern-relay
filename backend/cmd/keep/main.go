@@ -2,11 +2,14 @@
 package main
 
 import (
+	"context"
 	"log"
 	"net/http"
 	"os"
 
 	"github.com/WyvernSoftwareDugeon/wyvern-relay/backend/internal/auth"
+	"github.com/WyvernSoftwareDugeon/wyvern-relay/backend/internal/dragonsbreath"
+	"github.com/WyvernSoftwareDugeon/wyvern-relay/backend/internal/firelink"
 	"github.com/WyvernSoftwareDugeon/wyvern-relay/backend/internal/frequencies"
 )
 
@@ -28,7 +31,10 @@ func listenAddr() string {
 
 func main() {
 	addr := listenAddr()
-	mux := newMux(auth.NewStore(), frequencies.NewStore(frequencies.Defaults()))
+	freqs := frequencies.NewStore(frequencies.Defaults())
+	hub := firelink.NewHub(freqs, dragonsbreath.NewFloor(dragonsbreath.DefaultMaxTalk))
+	go hub.Run(context.Background())
+	mux := newMux(auth.NewStore(), freqs, hub)
 	log.Printf("The Keep %s listening on %s (dev sign-in, in-memory data)", version, addr)
 	log.Fatal(http.ListenAndServe(addr, mux))
 }

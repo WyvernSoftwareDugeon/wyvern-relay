@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"github.com/WyvernSoftwareDugeon/wyvern-relay/backend/internal/auth"
+	"github.com/WyvernSoftwareDugeon/wyvern-relay/backend/internal/firelink"
 	"github.com/WyvernSoftwareDugeon/wyvern-relay/backend/internal/frequencies"
 )
 
@@ -21,7 +22,8 @@ const maxBodyBytes = 4 << 10
 //	GET  /v1/frequencies                 {"frequencies":[...]}                (auth)
 //	POST /v1/frequencies/{id}/join       frequency view                       (auth)
 //	POST /v1/frequencies/{id}/leave      frequency view                       (auth)
-func newMux(users *auth.Store, freqs *frequencies.Store) *http.ServeMux {
+//	GET  /v1/live                        WebSocket, see package firelink      (auth)
+func newMux(users *auth.Store, freqs *frequencies.Store, hub *firelink.Hub) *http.ServeMux {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
@@ -69,12 +71,20 @@ func newMux(users *auth.Store, freqs *frequencies.Store) *http.ServeMux {
 		u, _ := auth.UserFrom(r.Context())
 		v, err := freqs.Join(r.PathValue("id"), u.ID)
 		writeView(w, v, err)
+		if err == nil {
+			hub.FrequenciesChanged()
+		}
 	})
 	protected("POST /v1/frequencies/{id}/leave", func(w http.ResponseWriter, r *http.Request) {
 		u, _ := auth.UserFrom(r.Context())
 		v, err := freqs.Leave(r.PathValue("id"), u.ID)
 		writeView(w, v, err)
+		if err == nil {
+			hub.Left(v.ID, u.ID)
+		}
 	})
+
+	mux.Handle("GET /v1/live", users.Require(hub))
 
 	return mux
 }
