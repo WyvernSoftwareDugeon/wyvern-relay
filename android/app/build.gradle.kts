@@ -13,8 +13,8 @@ android {
         applicationId = "com.wyvernsystems.relay"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -56,6 +56,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    // WebSocket client for the live connection (Firelink).
+    implementation(libs.okhttp)
     testImplementation(libs.junit)
     // Android's built-in org.json is a stub in JVM unit tests; this real copy lets KeepJsonTest run.
     testImplementation(libs.org.json)
