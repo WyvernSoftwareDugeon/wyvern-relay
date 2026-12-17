@@ -2,10 +2,12 @@
 package main
 
 import (
-	"encoding/json"
 	"log"
 	"net/http"
 	"os"
+
+	"github.com/WyvernSoftwareDugeon/wyvern-relay/backend/internal/auth"
+	"github.com/WyvernSoftwareDugeon/wyvern-relay/backend/internal/frequencies"
 )
 
 // version is overridden at build time with:
@@ -24,21 +26,9 @@ func listenAddr() string {
 	return defaultAddr
 }
 
-func newMux() *http.ServeMux {
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		w.Write([]byte("ok"))
-	})
-	mux.HandleFunc("GET /version", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]string{"version": version})
-	})
-	return mux
-}
-
 func main() {
 	addr := listenAddr()
-	log.Printf("The Keep %s listening on %s", version, addr)
-	log.Fatal(http.ListenAndServe(addr, newMux()))
+	mux := newMux(auth.NewStore(), frequencies.NewStore(frequencies.Defaults()))
+	log.Printf("The Keep %s listening on %s (dev sign-in, in-memory data)", version, addr)
+	log.Fatal(http.ListenAndServe(addr, mux))
 }
