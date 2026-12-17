@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="WYVERN // RELAY. Every signal. Every distance.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f17"/>
+      <stop offset="1" stop-color="#1a2233"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.5" r="0.45">
+      <stop offset="0" stop-color="#4f7cff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#4f7cff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+  <rect width="1280" height="320" fill="url(#glow)"/>
+
+  <!-- Signal source and radiating waves -->
+  <g transform="translate(230 160)" fill="none" stroke="#7fa2ff" stroke-linecap="round">
+    <circle r="10" fill="#b9ccff" stroke="none"/>
+    <path d="M-34 -34 A48 48 0 0 0 -34 34" stroke-width="6" stroke-opacity="0.95"/>
+    <path d="M34 -34 A48 48 0 0 1 34 34" stroke-width="6" stroke-opacity="0.95"/>
+    <path d="M-62 -62 A88 88 0 0 0 -62 62" stroke-width="5" stroke-opacity="0.65"/>
+    <path d="M62 -62 A88 88 0 0 1 62 62" stroke-width="5" stroke-opacity="0.65"/>
+    <path d="M-90 -90 A127 127 0 0 0 -90 90" stroke-width="4" stroke-opacity="0.35"/>
+    <path d="M90 -90 A127 127 0 0 1 90 90" stroke-width="4" stroke-opacity="0.35"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="#f2f5fb">
+    <text x="420" y="168" font-size="76" font-weight="700" letter-spacing="6">WYVERN <tspan fill="#7fa2ff">//</tspan> RELAY</text>
+    <text x="424" y="220" font-size="28" fill="#aab6cc" letter-spacing="3">EVERY SIGNAL. EVERY DISTANCE.</text>
+    <text x="424" y="268" font-size="18" fill="#6f7d96" letter-spacing="2">PUSH-TO-TALK  ·  PRE-ALPHA</text>
+  </g>
+</svg>
