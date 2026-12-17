@@ -48,31 +48,62 @@ Known limits, on purpose for now: no passwords, tokens and memberships are
 lost on restart, one squadron only, no way to create frequencies. The app
 keeps the token in memory only.
 
-## Phase 4: Push-to-talk audio
+## Phase 4: Working walkie-talkie
 
-Goal: press and hold to talk; everyone on the frequency hears it.
+Goal: press and hold to talk; everyone tuned to the frequency hears it, and
+everyone sees who is talking, live.
+
+Status: **done**. All five iterations are built and tested, and were checked on
+the Android emulator against test radios on the same PC. Not yet tried
+between two real phones.
 
 | # | Iteration | Done when |
 | --- | --- | --- |
-| 4.1 | Real-time connection: WebSocket between app and backend | Connects, reconnects, and shows state in the app |
-| 4.2 | Floor control: only one talker per frequency at a time | Tests cover grant, release, and contention |
-| 4.3 | Capture and playback: mic capture, Opus encode/decode | Local loopback works on a device |
-| 4.4 | Relay: backend forwards audio to frequency members | Two emulators or devices hear each other |
-| 4.5 | PTT button UX: hold-to-talk, talk/receive indicators | Usable on a real phone |
+| 4.1 | Live updates (Firelink): one WebSocket per device; member counts and "who's tuned in" update instantly, no Refresh | Tests pass; two clients see each other's changes |
+| 4.2 | Floor control (Dragon's Breath): one talker per frequency, 60 s talk limit, released on let-go or disconnect | Tests cover grant, deny, release, timeout, disconnect |
+| 4.3 | Audio relay: talker's audio frames forwarded to everyone else tuned in | Tests show frames reach listeners and not the talker or other frequencies |
+| 4.4 | App: channel screen, hold-to-talk button, talker indicator, busy tone when someone else has the floor | Works on the emulator against the local backend |
+| 4.5 | App: microphone capture and playback | Audio frames flow both ways on the emulator |
 
-## Phase 5: Hardening (before anyone outside the project uses it)
+Audio format for this phase: uncompressed 16 kHz mono (about 256 kbit/s).
+That is fine on Wi-Fi and keeps the first version simple. Compression (Opus)
+comes in Phase 6. Audio goes over the same WebSocket as everything else, not
+WebRTC; WebRTC is only worth its complexity if latency or networks demand it.
 
-- TLS everywhere, real authentication, rate limiting
-- Persistent storage (decision needed)
+## Phase 5: Reliable and persistent
+
+| # | Iteration | From idea |
+| --- | --- | --- |
+| 5.1 | Auto-reconnect after Wi-Fi drops or server restarts, with backoff | 6 |
+| 5.2 | Saved data: small SQLite database for users, frequencies, memberships | 5 |
+| 5.3 | Real sign-in: passwords or passkeys; tokens survive restarts | 4 |
+
+## Phase 6: Field use
+
+| # | Iteration | From idea |
+| --- | --- | --- |
+| 6.1 | Hardware PTT: volume key or Bluetooth headset button | 7 |
+| 6.2 | Opus compression (about 10x less data) | |
+| 6.3 | Message history: replay the last few transmissions on a frequency | 8 |
+| 6.4 | Keep listening with the screen off (Android foreground service) | |
+
+## Phase 7: Tooling and operations
+
+| # | Iteration | From idea |
+| --- | --- | --- |
+| 7.1 | GitHub Actions: tests and builds on every push, badge in README. **Ask first** | 9 |
+| 7.2 | Docker: one command starts the backend. **Ask first** | 10 |
+| 7.3 | Sentinel: Prometheus metrics, local Grafana dashboard (users online, talk time, latency) | 11 |
+| 7.4 | Dungeon: simulator of fake users that join and talk, for load tests | 12 |
+
+## Phase 8: Hardening (before anyone outside the project uses it)
+
+- TLS everywhere, rate limiting
 - Hosting choice and cost estimate. **Ask first**: no paid infrastructure
   without explicit approval
-- Background audio and Android foreground service rules
 - Privacy review: what is stored, for how long
 
 ## Open decisions
 
-- Audio transport: plain WebSocket relay first (simplest), WebRTC later if
-  latency or NAT traversal needs it
-- Database for Phase 5
-- What `command-deck`, `dungeon` and `sentinel` will be (see the
-  architecture overview)
+- Database choice is SQLite unless hosting needs change it (Phase 5)
+- What `command-deck` will be (see the architecture overview)

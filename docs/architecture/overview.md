@@ -53,9 +53,9 @@ to be confirmed.
 | `backend/internal/auth` | Dev sign-in and tokens (exists) |
 | `backend/internal/squadrons` | Groups that own frequencies (exists, one built-in) |
 | `backend/internal/frequencies` | Talk channels and members (exists) |
-| `backend/internal/firelink` | Real-time connection to clients (proposed) |
-| `backend/internal/dragonsbreath` | Audio handling and relay (proposed) |
-| `android/` | Android client (exists: sign-in and frequencies) |
+| `backend/internal/firelink` | Live WebSocket connections: updates, floor messages, audio relay (exists) |
+| `backend/internal/dragonsbreath` | Floor control: one talker per frequency, 60 s limit (exists) |
+| `android/` | Android client (exists: sign-in, frequencies, push-to-talk) |
 | `command-deck/` | To be decided (possibly an admin console) |
 | `dungeon/` | To be decided |
 | `sentinel/` | To be decided (possibly monitoring) |
