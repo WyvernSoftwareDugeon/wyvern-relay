@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug builds only.
+  - Plain HTTP is allowed to the local backend (see network_security_config).
+  - Android 17 (API 37) blocks local network access unless the app holds
+    ACCESS_LOCAL_NETWORK; the emulator's route to the PC (10.0.2.2) counts.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <application android:networkSecurityConfig="@xml/network_security_config" />
+</manifest>

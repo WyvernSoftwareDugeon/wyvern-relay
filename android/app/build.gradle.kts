@@ -14,13 +14,19 @@ android {
         minSdk = 26
         targetSdk = 37
         versionCode = 1
-        versionName = "1.0"
+        versionName = "0.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+        debug {
+            // The emulator reaches the PC's 127.0.0.1 at 10.0.2.2.
+            buildConfigField("String", "KEEP_URL", "\"http://10.0.2.2:8090\"")
+        }
         release {
+            // No hosted backend yet: the app shows "not configured".
+            buildConfigField("String", "KEEP_URL", "\"\"")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
@@ -31,8 +37,13 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    testOptions {
+        // Let JVM unit tests call android.util.Log without crashing.
+        unitTests.isReturnDefaultValues = true
+    }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
