@@ -37,12 +37,16 @@ emulator's route to the PC counts. Debug builds declare and ask for
 
 Goal: users can see and join talk channels ("frequencies").
 
-| # | Iteration | Done when |
-| --- | --- | --- |
-| 3.1 | Data model: user, squadron (group), frequency (channel), in memory | Unit tests pass |
-| 3.2 | Dev-only sign-in: device registers with a display name, gets a token | Token required on protected endpoints; tests pass |
-| 3.3 | Frequencies API: list, join, leave | Tests pass; callable from the app |
-| 3.4 | App screens: sign-in and channel list | Works on the emulator against the local backend |
+| # | Iteration | Done when | Status |
+| --- | --- | --- | --- |
+| 3.1 | Data model: user, squadron (one built-in, "Wyvern"), frequency (Alpha, Bravo, Command), in memory | Unit tests pass | Done |
+| 3.2 | Dev-only sign-in: display name in, random bearer token out (`internal/auth`) | Token required on protected endpoints; tests pass | Done |
+| 3.3 | Frequencies API: `GET /v1/frequencies`, `POST /v1/frequencies/{id}/join` and `/leave` | Tests pass; callable from the app | Done |
+| 3.4 | App screens: sign-in and frequency list with join / leave; expired session returns to sign-in | Works on the emulator against the local backend | Done |
+
+Known limits, on purpose for now: no passwords, tokens and memberships are
+lost on restart, one squadron only, no way to create frequencies. The app
+keeps the token in memory only.
 
 ## Phase 4: Push-to-talk audio
 

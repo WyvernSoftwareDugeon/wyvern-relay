@@ -6,17 +6,20 @@ Status: pre-alpha. This page separates what **exists today** from what is
 ## What exists today
 
 ```
-Android app (Compose)                 The Keep (Go backend)
-com.wyvernsystems.relay               backend/cmd/keep
-status screen          --HTTP-->      GET /healthz -> "ok"
-"Keep: online/offline"  (debug,       GET /version -> {"version": ...}
-                        10.0.2.2)     listens on KEEP_ADDR
-                                      (default 127.0.0.1:8090)
+Android app (Compose)                 The Keep (Go backend, backend/cmd/keep)
+com.wyvernsystems.relay               listens on KEEP_ADDR (default 127.0.0.1:8090)
+                                      
+status header    ---GET /healthz--->  health + version
+sign-in screen   ---POST /v1/session  internal/auth: dev tokens (memory)
+frequency list   ---GET/POST /v1/frequencies...
+                                      internal/frequencies: channels and
+                                      members (memory); internal/squadrons
 ```
 
-The only connection is a health check every 5 seconds from debug builds on
-the emulator. Release builds have no backend address yet and show
-"Keep: not configured".
+Debug builds on the emulator reach the PC at `10.0.2.2` over plain HTTP.
+Release builds have no backend address yet and show "Keep: not configured".
+Sign-in is development-only: a display name gets a random token, with no
+password. Everything is in memory and resets when the server restarts.
 
 ## Planned shape
 
@@ -47,12 +50,12 @@ to be confirmed.
 | Folder | Role |
 | --- | --- |
 | `backend/cmd/keep` | The Keep: the backend server (exists) |
-| `backend/internal/auth` | Sign-in and tokens (proposed) |
-| `backend/internal/squadrons` | Groups of users (proposed) |
-| `backend/internal/frequencies` | Talk channels (proposed) |
+| `backend/internal/auth` | Dev sign-in and tokens (exists) |
+| `backend/internal/squadrons` | Groups that own frequencies (exists, one built-in) |
+| `backend/internal/frequencies` | Talk channels and members (exists) |
 | `backend/internal/firelink` | Real-time connection to clients (proposed) |
 | `backend/internal/dragonsbreath` | Audio handling and relay (proposed) |
-| `android/` | Android client (exists, skeleton) |
+| `android/` | Android client (exists: sign-in and frequencies) |
 | `command-deck/` | To be decided (possibly an admin console) |
 | `dungeon/` | To be decided |
 | `sentinel/` | To be decided (possibly monitoring) |
