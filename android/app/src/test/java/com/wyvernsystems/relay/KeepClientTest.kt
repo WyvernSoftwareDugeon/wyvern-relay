@@ -2,6 +2,7 @@ package com.wyvernsystems.relay
 
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class KeepClientTest {
@@ -21,5 +22,13 @@ class KeepClientTest {
     fun labelsAreReadable() {
         assertEquals("Keep: online", statusLabel(KeepStatus.ONLINE))
         assertEquals("Keep: offline", statusLabel(KeepStatus.OFFLINE))
+    }
+
+    @Test
+    fun displayNameRulesMatchBackend() {
+        assertEquals("Daren", cleanDisplayName("  Daren "))
+        assertNull(cleanDisplayName("   "))
+        assertNull(cleanDisplayName("x".repeat(MAX_DISPLAY_NAME + 1)))
+        assertEquals("é".repeat(MAX_DISPLAY_NAME), cleanDisplayName("é".repeat(MAX_DISPLAY_NAME)))
     }
 }
